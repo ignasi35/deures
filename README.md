@@ -19,5 +19,6 @@ Playwright Test, and Chromium.
    npm test
    ```
 
-The GitHub Actions workflow runs the same tests for pull requests and pushes to
-`main`. It deploys to GitHub Pages only after the tests pass.
+GitHub Actions runs the tests on pull requests and pushes to `main`. A
+successful test run from a push to `main` triggers a separate workflow to
+deploy the site to GitHub Pages.
