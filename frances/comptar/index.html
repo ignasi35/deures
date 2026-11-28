@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ca">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Comptar fins a vint | Francès</title>
+        <style>
+            body {
+                color: #222;
+                font-family: Arial, sans-serif;
+                line-height: 1.4;
+                margin: 2rem auto;
+                max-width: 48rem;
+                padding: 0 1rem;
+            }
+
+            h1 {
+                margin-bottom: 0.25rem;
+            }
+
+            .instructions {
+                margin-top: 0;
+            }
+
+            .student-info {
+                display: flex;
+                gap: 2rem;
+                margin: 1rem 0;
+            }
+
+            .student-info span {
+                border-bottom: 1px solid #777;
+                flex: 1;
+            }
+
+            .number-list {
+                display: grid;
+                gap: 0.35rem 0.75rem;
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .number-list li {
+                border-bottom: 1px solid #bbb;
+                padding: 0.2rem;
+            }
+
+            .number {
+                display: inline-block;
+                min-width: 1.6rem;
+            }
+
+            .activity-list {
+                display: grid;
+                gap: 0.5rem 1.5rem;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .activity-list li {
+                break-inside: avoid;
+            }
+
+            .activity-list label {
+                align-items: baseline;
+                display: flex;
+                gap: 0.5rem;
+            }
+
+            input {
+                background: transparent;
+                border: 0;
+                border-bottom: 1px solid #777;
+                border-radius: 0;
+                color: inherit;
+                flex: 1;
+                font: inherit;
+                min-width: 0;
+            }
+
+            .visually-hidden {
+                clip: rect(0, 0, 0, 0);
+                clip-path: inset(50%);
+                height: 1px;
+                overflow: hidden;
+                position: absolute;
+                white-space: nowrap;
+                width: 1px;
+            }
+
+            .actions {
+                margin-top: 1rem;
+            }
+
+            button {
+                cursor: pointer;
+                font: inherit;
+                padding: 0.4rem 0.8rem;
+            }
+
+            footer {
+                font-size: 0.75rem;
+                margin-top: 1rem;
+            }
+
+            @media (max-width: 32rem) {
+                .number-list {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+
+                .activity-list {
+                    grid-template-columns: 1fr;
+                }
+
+                .student-info {
+                    gap: 1rem;
+                }
+            }
+
+            @media print {
+                @page {
+                    margin: 12mm;
+                    size: A4;
+                }
+
+                body {
+                    color: #000;
+                    font-size: 11pt;
+                    margin: 0;
+                    max-width: none;
+                    padding: 0;
+                }
+
+                h1 {
+                    font-size: 20pt;
+                }
+
+                h2 {
+                    font-size: 14pt;
+                    margin: 0.8rem 0 0.4rem;
+                }
+
+                .student-info {
+                    margin: 0.75rem 0;
+                }
+
+                .number-list {
+                    gap: 0.15rem 0.5rem;
+                    grid-template-columns: repeat(5, minmax(0, 1fr));
+                }
+
+                .number-list li {
+                    padding: 0.1rem;
+                }
+
+                .activity-list {
+                    gap: 0.35rem 1.5rem;
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+
+                .actions,
+                .index-link {
+                    display: none;
+                }
+
+                footer {
+                    font-size: 8pt;
+                    margin-top: 0.5rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <p class="index-link"><a href="../index.html">Torna als exercicis de francès</a></p>
+            <h1>Comptar de l’1 al 20 en francès</h1>
+            <p class="instructions">Llegeix la llista i completa les activitats. Pots fer servir la llista com a ajuda.</p>
+            <p class="student-info">
+                Nom: <span></span>
+                Data: <span></span>
+            </p>
+
+            <section aria-labelledby="number-list-title">
+                <h2 id="number-list-title">Els nombres</h2>
+                <ol class="number-list">
+                    <li><span class="number">1</span> <span lang="fr">un</span></li>
+                    <li><span class="number">2</span> <span lang="fr">deux</span></li>
+                    <li><span class="number">3</span> <span lang="fr">trois</span></li>
+                    <li><span class="number">4</span> <span lang="fr">quatre</span></li>
+                    <li><span class="number">5</span> <span lang="fr">cinq</span></li>
+                    <li><span class="number">6</span> <span lang="fr">six</span></li>
+                    <li><span class="number">7</span> <span lang="fr">sept</span></li>
+                    <li><span class="number">8</span> <span lang="fr">huit</span></li>
+                    <li><span class="number">9</span> <span lang="fr">neuf</span></li>
+                    <li><span class="number">10</span> <span lang="fr">dix</span></li>
+                    <li><span class="number">11</span> <span lang="fr">onze</span></li>
+                    <li><span class="number">12</span> <span lang="fr">douze</span></li>
+                    <li><span class="number">13</span> <span lang="fr">treize</span></li>
+                    <li><span class="number">14</span> <span lang="fr">quatorze</span></li>
+                    <li><span class="number">15</span> <span lang="fr">quinze</span></li>
+                    <li><span class="number">16</span> <span lang="fr">seize</span></li>
+                    <li><span class="number">17</span> <span lang="fr">dix-sept</span></li>
+                    <li><span class="number">18</span> <span lang="fr">dix-huit</span></li>
+                    <li><span class="number">19</span> <span lang="fr">dix-neuf</span></li>
+                    <li><span class="number">20</span> <span lang="fr">vingt</span></li>
+                </ol>
+            </section>
+
+            <section aria-labelledby="activities-title">
+                <h2 id="activities-title">Practica</h2>
+                <ol class="activity-list">
+                    <li>
+                        <label>
+                            <span>2.</span>
+                            <span class="visually-hidden">Escriu el nombre 2 en francès</span>
+                            <input type="text" autocomplete="off">
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <span>4.</span>
+                            <span class="visually-hidden">Escriu el nombre 4 en francès</span>
+                            <input type="text" autocomplete="off">
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <span>6.</span>
+                            <span class="visually-hidden">Escriu el nombre 6 en francès</span>
+                            <input type="text" autocomplete="off">
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <span>8.</span>
+                            <span class="visually-hidden">Escriu el nombre 8 en francès</span>
+                            <input type="text" autocomplete="off">
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <span>10.</span>
+                            <span class="visually-hidden">Escriu el nombre 10 en francès</span>
+                            <input type="text" autocomplete="off">
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <span>12.</span>
+                            <span class="visually-hidden">Escriu el nombre 12 en francès</span>
+                            <input type="text" autocomplete="off">
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <span>14.</span>
+                            <span class="visually-hidden">Escriu el nombre 14 en francès</span>
+                            <input type="text" autocomplete="off">
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <span>16.</span>
+                            <span class="visually-hidden">Escriu el nombre 16 en francès</span>
+                            <input type="text" autocomplete="off">
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <span>18.</span>
+                            <span class="visually-hidden">Escriu el nombre 18 en francès</span>
+                            <input type="text" autocomplete="off">
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <span>20.</span>
+                            <span class="visually-hidden">Escriu el nombre 20 en francès</span>
+                            <input type="text" autocomplete="off">
+                        </label>
+                    </li>
+                </ol>
+            </section>
+            <div class="actions">
+                <button id="print-worksheet" type="button">Imprimeix</button>
+            </div>
+        </main>
+        <footer>
+            <a href="https://github.com/ignasi35/deures/">Repositori del projecte</a>
+            <span> · Continguts amb llicència <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span>
+        </footer>
+        <script>
+            document.querySelector("#print-worksheet").addEventListener("click", () => window.print());
+        </script>
+    </body>
+</html>

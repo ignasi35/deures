@@ -211,6 +211,7 @@ test("all printable pages use portrait orientation", async ({page}) => {
         "/matematiques/divisions/dues-tres-xifres-un-digit.html",
         "/matematiques/divisions/tres-quatre-xifres-un-dos-digits.html",
         "/angles/verb-to-be/index.html",
+        "/frances/comptar/index.html",
         "/lecto-escriptura/caligrafia/index.html",
     ];
 
