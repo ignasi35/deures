@@ -459,7 +459,7 @@ test("multi-digit addition: creates sums with operands of up to four digits", as
     expect(pageErrors).toEqual([]);
 });
 
-test("division worksheets generate exact problems with the requested digit lengths", async ({page}) => {
+test("division worksheets generate problems with the requested digit lengths", async ({page}) => {
     await page.addInitScript(() => {
         Math.random = () => 0;
     });
@@ -475,6 +475,7 @@ test("division worksheets generate exact problems with the requested digit lengt
     ];
 
     for (const {path, expectedDigitPairs} of divisionPages) {
+        const allowsRemainders = path.endsWith("dues-tres-xifres-un-digit.html");
         await page.goto(path);
         const readProblems = () => page.locator("#exercises > li").evaluateAll(items =>
             items.map(item => ({
@@ -502,7 +503,7 @@ test("division worksheets generate exact problems with the requested digit lengt
         }) =>
             dividend > 0
             && divisor >= 2
-            && dividend % divisor === 0
+            && (allowsRemainders || dividend % divisor === 0)
             && dividend.toString().length === Number(dividendDigits)
             && divisor.toString().length === Number(divisorDigits)
             && layout.dividend === String(dividend)
@@ -518,13 +519,29 @@ test("division worksheets generate exact problems with the requested digit lengt
         )));
         await expect(page.locator("#exercises [aria-label='Quocient']")).toHaveCount(0);
 
-        await page.evaluate(() => {
-            Math.random = () => 0.99;
-        });
+        await page.evaluate(allowsRemainders => {
+            if (allowsRemainders) {
+                let call = 0;
+                const values = [0.125, 0.001];
+                Math.random = () => values[call++ % values.length];
+            } else {
+                Math.random = () => 0.99;
+            }
+        }, allowsRemainders);
         await page.locator("#new-worksheet").click();
         const secondWorksheet = await readProblems();
         expect(secondWorksheet).toHaveLength(10);
-        expect(secondWorksheet.every(({dividend, divisor}) => dividend % divisor === 0)).toBe(true);
+        expect(secondWorksheet.every(({dividend, divisor, dividendDigits, divisorDigits}) =>
+            dividend > 0
+            && divisor >= 2
+            && dividend.toString().length === Number(dividendDigits)
+            && divisor.toString().length === Number(divisorDigits)
+        )).toBe(true);
+        if (allowsRemainders) {
+            expect(secondWorksheet.some(({dividend, divisor}) => dividend % divisor !== 0)).toBe(true);
+        } else {
+            expect(secondWorksheet.every(({dividend, divisor}) => dividend % divisor === 0)).toBe(true);
+        }
         expect(secondWorksheet.map(({dividend, divisor}) => [dividend, divisor]))
             .not.toEqual(firstWorksheet.map(({dividend, divisor}) => [dividend, divisor]));
     }

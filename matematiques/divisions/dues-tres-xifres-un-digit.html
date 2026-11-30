@@ -162,7 +162,7 @@
         <main>
             <p class="page-links"><a href="../index.html">Torna a matemàtiques</a></p>
             <h1>Divisions amb 1 xifra</h1>
-            <p class="instructions">Resol les 10 divisions exactes.</p>
+            <p class="instructions">Resol les 10 divisions. Si cal, indica el residu.</p>
             <p class="student-info">
                 Nom: <span></span>
                 Data: <span></span>
@@ -190,10 +190,8 @@
                 const minimumDividend = 10 ** (digits - 1);
                 const maximumDividend = 10 ** digits - 1;
                 const divisor = randomInteger(2, 9);
-                const minimumQuotient = Math.ceil(minimumDividend / divisor);
-                const maximumQuotient = Math.floor(maximumDividend / divisor);
-                const quotient = randomInteger(minimumQuotient, maximumQuotient);
-                return {dividend: quotient * divisor, divisor};
+                const dividend = randomInteger(minimumDividend, maximumDividend);
+                return {dividend, divisor};
             }
 
             function createWorksheet() {
